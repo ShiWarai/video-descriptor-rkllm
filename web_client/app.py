@@ -344,6 +344,13 @@ def analyze_result_page(token: str):
     return redirect(url_for("index", resume=token))
 
 
+@app.route("/health", methods=["GET"])
+def health():
+    """Liveness probe target. In-process only — no upstream API calls, so a
+    slow or restarting API can never make this time out and kill the pod."""
+    return jsonify({"status": "ok"}), 200
+
+
 @app.route("/", methods=["GET"])
 def index():
     status = {}
