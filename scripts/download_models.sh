@@ -2,7 +2,7 @@
 # Download RK3588 model weights into MODELS_DIR.
 #
 # Presets (VLM_DOWNLOAD_MODELS or first argument):
-#   0.8b | 2b | 4b | all | 1  — built-in Qengineering HF repos
+#   0.8b | 2b | 4b | all | 1  — built-in HF repos (Qengineering + ShiWarai)
 #   comma-separated: 0.8b,2b,4b
 #
 # Custom URLs (VLM_MODEL_URLS), comma- or newline-separated:
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 MODELS_DIR="${MODELS_DIR:-/app/models}"
-HF_BASE="${VLM_HF_BASE:-https://huggingface.co/Qengineering}"
+HF_BASE="${VLM_HF_BASE:-https://huggingface.co}"
 
 mkdir -p "${MODELS_DIR}"
 
@@ -26,19 +26,19 @@ add_catalog() {
     case "${preset}" in
         0.8b|0.8|qwen3.5-0.8b|qwen3.5-0.8b-video)
             WANT_LOCAL+=("qwen3.5-0.8b_w8a8_rk3588.rkllm" "qwen3.5-0.8b_vision_rk3588.rknn")
-            WANT_REPO+=("Qwen3.5-0.8B-rk3588" "Qwen3.5-0.8B-rk3588")
+            WANT_REPO+=("Qengineering/Qwen3.5-0.8B-rk3588" "Qengineering/Qwen3.5-0.8B-rk3588")
             WANT_HFNAME+=("qwen3.5-0.8b_w8a8_rk3588.rkllm" "qwen3.5-0.8b_vision_rk3588.rknn")
             WANT_URL+=("" "")
             ;;
         2b|qwen3.5-2b|qwen3.5-2b-video)
-            WANT_LOCAL+=("qwen3.5-2b_w8a8_rk3588.rkllm" "qwen3.5-2b_vision_rk3588.rknn")
-            WANT_REPO+=("Qwen3.5-2B-rk3588" "Qwen3.5-2B-rk3588")
-            WANT_HFNAME+=("qwen3.5-2b_w8a8_rk3588.rkllm" "qwen3.5-2b_vision_rk3588.rknn")
+            WANT_LOCAL+=("qwen3.5-2b_w4a8_rk3588.rkllm" "qwen3.5-2b_vision_rk3588.rknn")
+            WANT_REPO+=("ShiWarai/qwen3.5-2b-rkllm-rk3588-w4a8" "ShiWarai/qwen3.5-2b-rkllm-rk3588-w4a8")
+            WANT_HFNAME+=("qwen3.5-2b_w4a8_rk3588.rkllm" "qwen3.5-2b_vision_rk3588.rknn")
             WANT_URL+=("" "")
             ;;
         4b|qwen3.5-4b|qwen3.5-4b-video)
             WANT_LOCAL+=("qwen3.5-4b_w8a8_rk3588.rkllm" "qwen3.5-4b_vision_rk3588.rknn")
-            WANT_REPO+=("Qwen3.5-4B-rk3588" "Qwen3.5-4B-rk3588")
+            WANT_REPO+=("Qengineering/Qwen3.5-4B-rk3588" "Qengineering/Qwen3.5-4B-rk3588")
             WANT_HFNAME+=("qwen3.5-4b_w8a8_rk3588.rkllm" "qwen3.5-4b_vision_rk3588.rknn")
             WANT_URL+=("" "")
             ;;

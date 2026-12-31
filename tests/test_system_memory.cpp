@@ -56,7 +56,7 @@ void test_has_enough_ram_refuses_tight()
 
 void test_pick_workers_with_huge_credit()
 {
-    const auto llm = std::filesystem::path(TEST_MODELS_DIR) / "qwen3.5-2b_w8a8_rk3588.rkllm";
+    const auto llm = std::filesystem::path(TEST_MODELS_DIR) / "qwen3.5-2b_w4a8_rk3588.rkllm";
     const auto vision = std::filesystem::path(TEST_MODELS_DIR) / "qwen3.5-2b_vision_rk3588.rknn";
     if (!std::filesystem::exists(llm) || !std::filesystem::exists(vision)) {
         std::cout << "skip pick workers: 2b models missing\n";
