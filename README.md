@@ -142,13 +142,13 @@ resources:
 
 ## Модели
 
-Веса не в git → `./models`. Источник: [Qengineering на HF](https://huggingface.co/Qengineering).
+Веса не в git → `./models`. Рантайм: RKLLM 2.0.0 (`librkllmrt.so >= 2.0.0`).
 
-| | Vision | LLM |
-|--|--------|-----|
-| 0.8B | `qwen3.5-0.8b_vision_rk3588.rknn` | `qwen3.5-0.8b_w8a8_rk3588.rkllm` |
-| 2B | `qwen3.5-2b_vision_rk3588.rknn` | `qwen3.5-2b_w8a8_rk3588.rkllm` |
-| 4B | `qwen3.5-4b_vision_rk3588.rknn` | `qwen3.5-4b_w8a8_rk3588.rkllm` |
+| | Vision | LLM | Источник |
+|--|--------|-----|----------|
+| 0.8B | `qwen3.5-0.8b_vision_rk3588.rknn` | `qwen3.5-0.8b_w8a8_rk3588.rkllm` | [Qengineering](https://huggingface.co/Qengineering) |
+| 2B | `qwen3.5-2b_vision_rk3588.rknn` | `qwen3.5-2b_w4a8_rk3588.rkllm` | [ShiWarai](https://huggingface.co/ShiWarai/qwen3.5-2b-rkllm-rk3588-w4a8) |
+| 4B | `qwen3.5-4b_vision_rk3588.rknn` | `qwen3.5-4b_w8a8_rk3588.rkllm` | [Qengineering](https://huggingface.co/Qengineering) |
 
 ```bash
 MODELS_DIR=./models ./scripts/download_models.sh 0.8b   # или VLM_DOWNLOAD_MODELS в .env
